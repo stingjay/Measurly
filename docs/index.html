@@ -1,1 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – Measurly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #0d0d10;
+      --surface:  #16161a;
+      --border:   #2a2a32;
+      --gold:     #f5b830;
+      --text:     #e8e4dc;
+      --muted:    #6b6870;
+      --body-font: 'DM Mono', monospace;
+      --head-font: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Ruler stripe at top */
+    .ruler-stripe {
+      width: 100%;
+      height: 36px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 24px 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tick {
+      background: var(--muted);
+      margin-right: 5px;
+      border-radius: 1px;
+      flex-shrink: 0;
+      opacity: 0.4;
+    }
+    .tick.tall  { width: 1.5px; height: 18px; background: var(--gold); opacity: 0.6; }
+    .tick.mid   { width: 1px;   height: 12px; }
+    .tick.short { width: 1px;   height: 7px; }
+
+    /* Header */
+    header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--body-font);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .app-tag::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--head-font);
+      font-weight: 700;
+      font-size: clamp(28px, 5vw, 42px);
+      color: var(--text);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 16px;
+    }
+
+    /* Main content */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-family: var(--head-font);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+      opacity: 0.85;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      color: var(--text);
+      opacity: 0.85;
+    }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    a:hover { border-color: var(--gold); }
+
+    .highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: var(--head-font);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-brand span { color: var(--gold); }
+
+    .footer-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ruler stripe decoration -->
+<div class="ruler-stripe" id="rulerStripe"></div>
+
+<header>
+  <div class="app-tag">Conover Projects · Measurly</div>
+  <h1>Privacy <span>Policy</span></h1>
+  <div class="meta">Effective date: March 9, 2026 &nbsp;·&nbsp; Last updated: March 9, 2026</div>
+</header>
+
+<main>
+
+  <div class="intro">
+    Measurly is a simple screen ruler app. We built it to be useful and unobtrusive. This policy explains clearly and plainly what data is involved when you use it — no legalese, no surprises.
+  </div>
+
+  <section>
+    <h2>What Measurly Does</h2>
+    <p>Measurly turns your phone screen into a calibrated ruler. You calibrate it once using a physical ruler, and the app stores that calibration locally on your device so it persists between sessions. The app displays measurements in inches or centimeters and supports a one-time in-app purchase to remove ads.</p>
+  </section>
+
+  <section>
+    <h2>Data We Collect</h2>
+    <p>Measurly itself collects no personal information. We do not have user accounts, sign-ins, or any way to identify you.</p>
+    <p>The only data stored by the app is:</p>
+    <ul>
+      <li>Your calibration value (pixels per inch for your specific device screen), stored locally on your device using AsyncStorage</li>
+      <li>Your unit preference (inches or centimeters), stored locally on your device</li>
+      <li>Whether you have purchased the "Remove Ads" upgrade, stored locally and verified through RevenueCat</li>
+    </ul>
+    <p>None of this data ever leaves your device directly from our app.</p>
+  </section>
+
+  <section>
+    <h2>Advertising (Free Version)</h2>
+    <p>The free version of Measurly displays banner advertisements served by <strong>Google AdMob</strong>. AdMob may collect certain information to serve relevant ads, including:</p>
+    <ul>
+      <li>Device advertising ID</li>
+      <li>IP address</li>
+      <li>Device type and operating system version</li>
+      <li>General location (country/region level)</li>
+    </ul>
+    <div class="highlight">
+      This data collection is governed by Google's Privacy Policy, not ours. You can review it at <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>. Purchasing the "Remove Ads" upgrade permanently removes all ads and AdMob from your experience.
+    </div>
+  </section>
+
+  <section>
+    <h2>In-App Purchases</h2>
+    <p>Measurly offers a one-time "Remove Ads" purchase managed through <strong>RevenueCat</strong> and processed by Apple (App Store) or Google (Play Store) depending on your platform.</p>
+    <ul>
+      <li>We do not handle or store your payment information — this is managed entirely by Apple or Google</li>
+      <li>RevenueCat receives a randomly generated user ID to track purchase entitlements — no name, email, or personal information is associated with it</li>
+      <li>RevenueCat's privacy policy is available at <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Permissions</h2>
+    <p>Measurly requests only the permissions necessary to function:</p>
+    <ul>
+      <li><strong>No camera access</strong> — the ruler works entirely on-screen without using your camera</li>
+      <li><strong>No location access</strong> — we never request your location</li>
+      <li><strong>No contacts, microphone, or storage access</strong></li>
+      <li><strong>Vibration</strong> — used only for haptic tick mark feedback while using the ruler</li>
+      <li><strong>Wake lock</strong> — used to keep your screen on while the ruler is active so it doesn't time out mid-measurement</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Children's Privacy</h2>
+    <p>Measurly is not directed at children under 13. We do not knowingly collect any information from children. The app contains advertising (in the free version) which is served by Google AdMob subject to their policies.</p>
+  </section>
+
+  <section>
+    <h2>Changes to This Policy</h2>
+    <p>If we make material changes to this privacy policy, we will update the "Last updated" date at the top of this page. Continued use of Measurly after changes constitutes acceptance of the updated policy.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about this privacy policy? We're happy to help.</p>
+    <div class="highlight">
+      Conover Projects<br>
+      Email: <a href="mailto:conoverprojects@gmail.com">conoverprojects@gmail.com</a>
+    </div>
+      </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">Measur<span>ly</span> · by Conover Projects</div>
+  <div class="footer-meta">© 2026 Conover Projects · All rights reserved</div>
+</footer>
+
+<script>
+  // Generate ruler tick marks
+  const stripe = document.getElementById('rulerStripe');
+  const pattern = ['tall','short','short','short','mid','short','short','short'];
+  for (let i = 0; i < 120; i++) {
+    const d = document.createElement('div');
+    d.className = 'tick ' + pattern[i % pattern.length];
+    stripe.appendChild(d);
+  }
+</script>
+
+</body>
+</html>
 
